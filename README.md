@@ -20,11 +20,11 @@ claude plugin marketplace add benjaminmateev/transcribe-mcp
 claude plugin install transcribe@transcribe-mcp
 ```
 
-The first local transcription downloads the speech model, which takes a minute.
+The first local transcription downloads the parakeet model (about 2.5 GB), once.
 
 ## Tools
 
-- `transcribe_file` `{path, timestamps?}`: returns the transcript and saves `<name>.txt` next to the file.
+- `transcribe_file` `{path, timestamps?}`: returns the transcript and saves `<name>.txt` next to the file (never overwrites: it falls back to `<name>.transcript.txt`, then `<name>.transcript-2.txt`).
 - `youtube_transcript` `{url, fallback_to_local?}`: English or German captions, manual first. With no captions and `fallback_to_local` on (the default), it downloads the audio to a temp folder, transcribes it and deletes it.
 
 ## Build

@@ -32,6 +32,7 @@ const findBin = (name) => {
 const run = (name, args, timeout) =>
   new Promise((resolve, reject) => {
     const bin = findBin(name);
+    if (name === "yt-dlp") args = ["--use-extractors", "youtube,youtubetab", ...args]; // never follow links off YouTube
     const PATH = [...BIN_DIRS, process.env.PATH || ""].join(path.delimiter);
     execFile(bin, args, { timeout, maxBuffer: 256 << 20, env: { ...process.env, PATH } }, (err, stdout, stderr) => {
       if (!err) return resolve({ stdout, stderr });
@@ -95,8 +96,8 @@ const checkYoutubeUrl = (raw) => {
   let u;
   try { u = new URL(raw); } catch { throw new Error("Not a valid URL: " + raw); }
   const h = u.hostname.toLowerCase();
-  const ok = u.protocol === "https:" || u.protocol === "http:";
-  if (!ok || !(h === "youtu.be" || h === "youtube.com" || h.endsWith(".youtube.com"))) throw new Error("Only youtube.com and youtu.be URLs are supported: " + raw);
+  const ok = u.protocol === "https:";
+  if (!ok || !(h === "youtu.be" || h === "youtube.com" || h.endsWith(".youtube.com")) || u.pathname.startsWith("/redirect")) throw new Error("Only https youtube.com and youtu.be video URLs are supported: " + raw);
   return u.toString();
 };
 
@@ -139,6 +140,16 @@ const youtubeTranscript = async (url, fallback) => {
   }
 };
 
+// Never overwrite: <stem>.txt, else <stem>.transcript.txt, <stem>.transcript-2.txt, ...
+const saveNextTo = async (file, text) => {
+  const { dir, name } = path.parse(file);
+  for (let i = 0; ; i++) {
+    const out = path.join(dir, i === 0 ? `${name}.txt` : i === 1 ? `${name}.transcript.txt` : `${name}.transcript-${i}.txt`);
+    try { await writeFile(out, text, { flag: "wx" }); return out; }
+    catch (e) { if (e.code !== "EEXIST") throw e; }
+  }
+};
+
 const tool = (fn) => async (args) => {
   try { return { content: [{ type: "text", text: await fn(args) }] }; }
   catch (e) { return { isError: true, content: [{ type: "text", text: String(e.message || e) }] }; }
@@ -156,8 +167,7 @@ server.registerTool("transcribe_file", {
   const file = path.resolve(a.path.replace(/^~(?=$|\/)/, homedir()));
   if (!existsSync(file) || !statSync(file).isFile()) throw new Error("File not found: " + file);
   const text = await transcribePath(file, a.timestamps);
-  const out = path.join(path.dirname(file), `${path.parse(file).name}.txt`);
-  await writeFile(out, text + "\n");
+  const out = await saveNextTo(file, text + "\n");
   return `${text}\n\n(saved to ${out})`;
 }));
 
