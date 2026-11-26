@@ -1,0 +1,45 @@
+{
+  "manifest_version": "0.2",
+  "name": "transcribe-mcp",
+  "display_name": "Transcribe",
+  "version": "0.1.0",
+  "description": "Transcribe audio and video files locally on your Mac, and pull YouTube transcripts. Needs parakeet-mlx, ffmpeg and yt-dlp.",
+  "author": {
+    "name": "Ben Mateev",
+    "url": "https://supercharged.sh"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/benjaminmateev/transcribe-mcp"
+  },
+  "homepage": "https://github.com/benjaminmateev/transcribe-mcp",
+  "server": {
+    "type": "node",
+    "entry_point": "dist/server.cjs",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/dist/server.cjs"
+      ]
+    }
+  },
+  "tools": [
+    {
+      "name": "transcribe_file",
+      "description": "Transcribe a local audio or video file"
+    },
+    {
+      "name": "youtube_transcript",
+      "description": "Get a YouTube video's transcript, with local transcription as fallback"
+    }
+  ],
+  "compatibility": {
+    "platforms": [
+      "darwin"
+    ],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  },
+  "license": "MIT"
+}

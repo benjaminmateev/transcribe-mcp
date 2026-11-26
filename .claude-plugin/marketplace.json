@@ -1,0 +1,15 @@
+{
+  "name": "transcribe-mcp",
+  "owner": {
+    "name": "Ben Mateev",
+    "url": "https://supercharged.sh"
+  },
+  "plugins": [
+    {
+      "name": "transcribe",
+      "source": "./",
+      "description": "Transcribe audio and video locally on your Mac, and pull YouTube transcripts."
+    }
+  ],
+  "description": "Transcribe audio and video locally on your Mac, and pull YouTube transcripts."
+}

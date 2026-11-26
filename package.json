@@ -1,0 +1,22 @@
+{
+  "name": "transcribe-mcp",
+  "version": "0.1.0",
+  "description": "Small MCP server that transcribes audio and video locally on Apple Silicon and pulls YouTube captions.",
+  "type": "module",
+  "bin": {
+    "transcribe-mcp": "index.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^3.25.0"
+  },
+  "scripts": {
+    "build": "esbuild index.js --bundle --platform=node --format=cjs --minify --legal-comments=eof --outfile=dist/server.cjs",
+    "pack": "npm run build && mcpb pack . transcribe-mcp.mcpb"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.0",
+    "@anthropic-ai/mcpb": "2.1.2"
+  }
+}

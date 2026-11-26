@@ -1,0 +1,22 @@
+{
+  "name": "transcribe",
+  "version": "0.1.0",
+  "description": "Transcribe audio and video locally on your Mac, and pull YouTube transcripts.",
+  "author": {
+    "name": "Ben Mateev",
+    "url": "https://supercharged.sh"
+  },
+  "homepage": "https://github.com/benjaminmateev/transcribe-mcp",
+  "license": "MIT",
+  "mcpServers": {
+    "transcribe": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/dist/server.cjs"
+      ]
+    }
+  },
+  "network": {
+    "hosts": []
+  }
+}
